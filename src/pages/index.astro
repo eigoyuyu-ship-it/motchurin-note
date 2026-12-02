@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const articles = (await getCollection('articles', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'もっちゅりん速報ノート',
+    url: new URL('/', Astro.site).href,
+    inLanguage: 'ja',
+    description: 'もっちゅりんの販売期間・再販・価格・カロリーを公式発表で追う非公式データ帳',
+  },
+];
+---
+
+<BaseLayout title="もっちゅりん速報ノート" description="もっちゅりんの販売期間・再販・価格・カロリーを公式発表で追う非公式データ帳" jsonLd={jsonLd}>
+  <h1>もっちゅりんの販売情報を、公式発表だけで追う</h1>
+  <p>このサイトは、ミスタードーナツの「もっちゅりん」について、販売期間・再販・種類・価格・カロリーを、ミスタードーナツ公式の発表に基づいて記録する非公式データ帳です。味の感想は書かず、公式の数値と日付だけを整理します。</p>
+  <p>もっちゅりんはYahoo!検索大賞で2025年・2026年と2年連続で商品部門の上位に入りました。販売情報は公式発表が正本です。各記事に出典と最終確認日を明記します。</p>
+  <p>本サイトは非公式ファンサイトであり、権利者とは関係ありません。</p>
+
+  <h2>4つの柱</h2>
+  <ul>
+    <li><strong>販売・再販速報</strong>：販売期間と再販の公式発表を追う集客の中心</li>
+    <li><strong>商品データ</strong>：種類・価格・カロリー・アレルゲンを公式の表から整理する柱</li>
+    <li><strong>買い方ガイド</strong>：ネットオーダーや購入方法など、公式の買い方をまとめる柱</li>
+    <li><strong>お取り寄せの代替</strong>：店舗で買えない人向けに、もちもち系ドーナツのお取り寄せ等を紹介する柱</li>
+  </ul>
+
+  <h2>新しい記事</h2>
+  {
+    articles.length === 0 ? (
+      <p>記事は準備中です。</p>
+    ) : (
+      <ul class="card-list">
+        {articles.map((a) => (
+          <li class="card">
+            <span class="pillar-badge">{a.data.pillar}</span>
+            <a href={`/articles/${a.id}/`}>{a.data.title}</a>
+            <p>{a.data.description}</p>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</BaseLayout>
