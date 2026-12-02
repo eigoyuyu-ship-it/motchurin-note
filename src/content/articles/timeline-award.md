@@ -1,5 +1,6 @@
 ---
 title: "もっちゅりん販売の年表｜Yahoo!検索大賞の商品部門に2年連続で入るまでの経緯"
+image: "/images/timeline-award.png"
 description: "もっちゅりんが2025年の発売以降、Yahoo!検索大賞の商品部門で2年連続上位に入った経緯を、公式発表と公開情報で年表に整理しました。"
 pillar: "販売・再販速報"
 pubDate: 2026-12-03
